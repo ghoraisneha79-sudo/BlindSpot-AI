@@ -1,0 +1,1 @@
+declare module 'plotly.js-dist-min' {const plotly: {react: (el:HTMLElement,data:Record<string,unknown>[],layout:Record<string,unknown>,config:Record<string,unknown>)=>Promise<unknown>;purge:(el:HTMLElement)=>void};export default plotly;}

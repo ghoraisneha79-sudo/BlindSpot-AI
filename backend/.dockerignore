@@ -1,0 +1,9 @@
+data
+checkpoints
+reports
+runtime
+mlruns
+mlartifacts
+.venv
+__pycache__
+.pytest_cache
