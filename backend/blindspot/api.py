@@ -36,6 +36,7 @@ def health(): return {'status':'ok','device':DEVICE,'mode':'checkpoints_availabl
 
 @app.get('/history')
 def history():
+    if os.getenv('HISTORY_ENABLED','0') != '1': return []
     with connect() as c: rows=c.execute('SELECT payload FROM history ORDER BY created DESC LIMIT 50').fetchall()
     return [json.loads(r[0]) for r in rows]
 
@@ -87,6 +88,7 @@ def analyze(file:UploadFile=File(...),model:str=Form('demo'),method:Literal['sin
     compact={k:v for k,v in out.items() if k not in ('original_image','stressed_image')}
     for key in ('original','stressed'):
         if compact[key]: compact[key]={k:v for k,v in compact[key].items() if k!='attribution'}
+    if os.getenv('HISTORY_ENABLED','0') != '1': return out
     with connect() as c:
         c.execute('INSERT INTO history VALUES (?,?,?)',(out['id'],out['created'],json.dumps(compact,allow_nan=False))); c.execute('DELETE FROM history WHERE id IN (SELECT id FROM history ORDER BY created DESC LIMIT -1 OFFSET 500)')
     return out
